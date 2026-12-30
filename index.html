@@ -697,11 +697,16 @@
           </p>
         </div>
 
-        <form id="newsletter-form" action="https://formspree.io/f/xrpkdgbl" method="POST" class="w-full lg:w-auto lg:min-w-[420px]">
-          <input type="hidden" name="type" value="Newsletter Subscription" />
+        <iframe name="brevo-target" id="brevo-target" class="hidden" title="Newsletter submission"></iframe>
+        <form id="newsletter-form" target="brevo-target"
+              action="https://e6076277.sibforms.com/serve/MUIFAN3pkAfLVEfgyi9wHbYQrkNICppir8y0iZSZYAoKveQB_O_3YlQnYtI6_nRhLcgLBArxC-oDyCTEzaDK6HRVKLKOdGsfQ4qxKo-iRNdZN7kI00AwpK8WWgBZ5-7SOb6-V3aLzOP5o7sisZwg-Er9QA8kdGbbrmxkxFOMSUCi7P1H5CTVuCrbtjR9z5ELiYkECOwP_ttye31q-g=="
+              method="POST" class="w-full lg:w-auto lg:min-w-[420px]">
+          <input type="text" name="email_address_check" value="" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <input type="hidden" name="locale" value="en" />
+          <input type="hidden" name="html_type" value="simple" />
           <div class="flex flex-col sm:flex-row gap-3">
             <label for="newsletter-email" class="sr-only">Email address</label>
-            <input id="newsletter-email" name="email" type="email" required placeholder="Enter your email address"
+            <input id="newsletter-email" name="EMAIL" type="email" required placeholder="Enter your email address"
                    class="flex-1 rounded-lg border border-slateborder bg-slatecard px-4 py-3.5 text-sm text-offwhite placeholder:text-[#9FB0C4] focus:outline-none focus:ring-2 focus:ring-brandyellow" />
             <button type="submit"
                     class="inline-flex items-center justify-center rounded-lg bg-brandyellow text-slatebrand font-bold text-sm px-6 py-3.5 hover:brightness-105 transition shrink-0">
@@ -833,24 +838,12 @@
 
     const nlForm = document.getElementById('newsletter-form');
     const nlStatus = document.getElementById('newsletter-status');
-    nlForm?.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    nlForm?.addEventListener('submit', () => {
       nlStatus.textContent = 'Subscribing...';
-      try {
-        const res = await fetch(nlForm.getAttribute('action'), {
-          method: 'POST',
-          body: new FormData(nlForm),
-          headers: { Accept: 'application/json' },
-        });
-        if (res.ok) {
-          nlForm.reset();
-          nlStatus.textContent = 'You’re subscribed! Thanks for joining the ChopyChop Studio newsletter.';
-        } else {
-          nlStatus.textContent = 'Could not subscribe right now. Please try again in a moment.';
-        }
-      } catch {
-        nlStatus.textContent = 'Connection error. Please try again in a moment.';
-      }
+      setTimeout(() => {
+        nlForm.reset();
+        nlStatus.textContent = 'You’re subscribed! Thanks for joining the ChopyChop Studio newsletter.';
+      }, 600);
     });
   </script>
 </body>
