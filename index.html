@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChopyChop Studio — Design, Web &amp; Social Minus the Agency Hassle</title>
+  <meta name="description" content="Clean brand design, fast search-friendly websites, and steady social content — crafted directly with one senior creative partner. 100% digital workflow." />
+  <meta property="og:title" content="ChopyChop Studio — Design, Web &amp; Social" />
+  <meta property="og:description" content="Practical brand design, websites, marketing collateral, and social media content — minus the agency hassle." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+
+  <!-- Typography: Montserrat (matches Figma design) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (zero build step needed for GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slatebrand: '#334359',
+            slatecard: '#3D4E66',
+            slateborder: '#4E617B',
+            offwhite: '#F4F4F4',
+            brandyellow: '#F6BA4D',
+            brandteal: '#32A392',
+            brandblue: '#0B90BE',
+            bodymuted: '#55657A',
+          },
+          fontFamily: {
+            sans: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      background-color: #F4F4F4;
+      color: #334359;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="sticky top-0 z-50 bg-slatebrand/95 backdrop-blur border-b border-slateborder/40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 h-20 lg:h-24 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="ChopyChop Studio Home">
+        <span class="flex flex-col gap-0.5" aria-hidden="true">
+          <span class="flex justify-end"><span class="block w-4 h-2 bg-brandyellow rounded-[2px]"></span></span>
+          <span class="block w-6 h-2 bg-brandteal rounded-[2px]"></span>
+          <span class="flex justify-end"><span class="block w-5 h-2 bg-brandblue rounded-[2px]"></span></span>
+        </span>
+        <span class="text-offwhite font-extrabold tracking-tight text-lg sm:text-xl leading-none">
+          ChopyChop <span class="font-medium text-offwhite/80">Studio</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-offwhite/85">
+        <a href="#services" class="hover:text-brandyellow transition-colors">Services</a>
+        <a href="#process" class="hover:text-brandyellow transition-colors">How We Work</a>
+        <a href="#work" class="hover:text-brandyellow transition-colors">Selected Work</a>
+        <a href="#about" class="hover:text-brandyellow transition-colors">About</a>
+        <a href="#faq" class="hover:text-brandyellow transition-colors">FAQ</a>
+        <a href="#contact" class="ml-2 inline-flex items-center justify-center rounded-lg bg-brandyellow text-slatebrand font-bold px-5 py-2.5 hover:brightness-105 transition">
+          Start a Project
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+              class="lg:hidden inline-flex items-center justify-center rounded-lg p-2.5 text-offwhite border border-slateborder hover:bg-slatecard transition">
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-slatebrand border-t border-slateborder/50">
+      <nav class="px-5 sm:px-8 py-5 flex flex-col gap-4 text-sm font-medium text-offwhite">
+        <a href="#services" class="mobile-link py-1 hover:text-brandyellow">Services</a>
+        <a href="#process" class="mobile-link py-1 hover:text-brandyellow">How We Work</a>
+        <a href="#work" class="mobile-link py-1 hover:text-brandyellow">Selected Work</a>
+        <a href="#about" class="mobile-link py-1 hover:text-brandyellow">About</a>
+        <a href="#faq" class="mobile-link py-1 hover:text-brandyellow">FAQ</a>
+        <a href="#contact" class="mobile-link mt-2 inline-flex items-center justify-center rounded-lg bg-brandyellow text-slatebrand font-bold px-5 py-3">
+          Start a Project
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================== HERO BANNER ===================== -->
+    <section class="bg-slatebrand text-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14">
+        <!-- Left Copy -->
+        <div class="w-full lg:max-w-[660px] flex flex-col items-start gap-7">
+          <div class="inline-flex items-center gap-2.5 rounded-full bg-slatecard border border-slateborder px-4 py-2">
+            <span class="flex items-center gap-1" aria-hidden="true">
+              <span class="w-2 h-2 rounded-full bg-brandyellow"></span>
+              <span class="w-2 h-2 rounded-full bg-brandteal"></span>
+              <span class="w-2 h-2 rounded-full bg-brandblue"></span>
+            </span>
+            <span class="text-[11px] font-bold tracking-[0.14em] uppercase text-offwhite">
+              100% Digital Creative Studio
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-5">
+            <h1 class="text-3xl sm:text-4xl lg:text-[50px] font-bold leading-[1.16] tracking-[-0.015em] text-offwhite">
+              Design, web, and social — minus the agency hassle.
+            </h1>
+            <p class="text-base sm:text-lg lg:text-[19px] leading-relaxed text-[#C7D1DE] max-w-[600px]">
+              Clean brand design, fast search-friendly websites, and steady social content — crafted directly with one senior creative partner.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center rounded-lg bg-brandyellow text-slatebrand font-bold text-base px-7 py-3.5 hover:brightness-105 transition">
+              Start a Project
+            </a>
+            <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center rounded-lg border border-offwhite/45 text-offwhite font-medium text-base px-7 py-3.5 hover:bg-white/10 transition">
+              Explore Services
+            </a>
+          </div>
+
+          <div class="pt-3 flex flex-wrap items-center gap-x-7 gap-y-3 text-[13px] font-medium text-[#C7D1DE]">
+            <span class="inline-flex items-center gap-2">
+              <span class="w-3.5 h-1 rounded-full bg-brandyellow"></span>
+              20+ yrs experience
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-3.5 h-1 rounded-full bg-brandteal"></span>
+              Human-led creative
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <span class="w-3.5 h-1 rounded-full bg-brandblue"></span>
+              No agency lock-ins
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Visual: Staggered 3-Pillar Brand Stack -->
+        <div class="w-full lg:w-[468px] flex flex-col gap-4 lg:items-end">
+          <div class="w-full lg:w-[400px] rounded-2xl bg-slatecard border border-slateborder overflow-hidden flex">
+            <div class="w-3.5 bg-brandyellow shrink-0"></div>
+            <div class="px-6 py-5 flex flex-col gap-1">
+              <span class="text-[11px] font-bold tracking-[0.14em] text-brandyellow">PILLAR 01</span>
+              <h2 class="text-lg sm:text-xl font-bold text-offwhite">Brand &amp; Event Design</h2>
+              <p class="text-[13.5px] text-[#C7D1DE]">Logos, style guides, pitch decks &amp; collaterals</p>
+            </div>
+          </div>
+
+          <div class="w-full lg:w-[468px] rounded-2xl bg-slatecard border border-slateborder overflow-hidden flex">
+            <div class="w-3.5 bg-brandteal shrink-0"></div>
+            <div class="px-6 py-5 flex flex-col gap-1">
+              <span class="text-[11px] font-bold tracking-[0.14em] text-brandteal">PILLAR 02</span>
+              <h2 class="text-lg sm:text-xl font-bold text-offwhite">Web Design &amp; Care</h2>
+              <p class="text-[13.5px] text-[#C7D1DE]">Fast, secure websites built to stay easy to manage</p>
+            </div>
+          </div>
+
+          <div class="w-full lg:w-[420px] rounded-2xl bg-slatecard border border-slateborder overflow-hidden flex">
+            <div class="w-3.5 bg-brandblue shrink-0"></div>
+            <div class="px-6 py-5 flex flex-col gap-1">
+              <span class="text-[11px] font-bold tracking-[0.14em] text-brandblue">PILLAR 03</span>
+              <h2 class="text-lg sm:text-xl font-bold text-offwhite">Social Media &amp; Video</h2>
+              <p class="text-[13.5px] text-[#C7D1DE]">Graphics, carousels &amp; crisp short-form reels</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      =================================================================
+      JANUARY 2027 STUDIO REEL SLOT (Currently hidden by request)
+      Uncomment the section below once your reel video/embed is ready.
+      =================================================================
+    <section id="reel" class="bg-slatebrand border-t border-slateborder/40 py-16">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-20 text-center">
+        <p class="text-xs font-bold tracking-[0.16em] text-brandyellow uppercase mb-3">Studio Reel</p>
+        <h2 class="text-3xl font-bold text-offwhite mb-8">See Our Work in Motion</h2>
+        <div class="aspect-video rounded-2xl overflow-hidden bg-slatecard border border-slateborder shadow-xl">
+          <video controls playsinline class="w-full h-full object-cover">
+            <source src="./assets/studio-reel.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+    -->
+
+    <!-- ===================== 3-POINT PROBLEM ===================== -->
+    <section class="bg-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20">
+        <div class="text-center max-w-3xl mx-auto mb-12 flex flex-col items-center gap-3">
+          <span class="text-xs font-bold tracking-[0.16em] text-brandteal uppercase">Sound Familiar?</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-slatebrand">
+            3 Things That Happen Without a Designer
+          </h2>
+          <p class="text-base sm:text-[17px] leading-relaxed text-bodymuted">
+            Most growing businesses don’t have a full-time creative team — and that quietly slows everything down.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <article class="bg-white border border-[#D9DFE6] rounded-2xl p-8 flex flex-col gap-4 shadow-sm">
+            <div class="w-11 h-1.5 rounded-full bg-brandyellow"></div>
+            <span class="text-xs font-bold tracking-[0.14em] text-[#C9860E]">PROBLEM 01</span>
+            <h3 class="text-xl font-bold text-slatebrand leading-snug">Your Look Doesn’t Match</h3>
+            <p class="text-[15px] leading-relaxed text-bodymuted flex-1">
+              Using random templates and different freelancers leaves your logo, social posts, and event materials looking disconnected.
+            </p>
+            <div class="border-t border-[#D9DFE6] pt-4 text-[13px] font-bold text-slatebrand leading-snug">
+              How we help: One clean, consistent look across every touchpoint.
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bg-white border border-[#D9DFE6] rounded-2xl p-8 flex flex-col gap-4 shadow-sm">
+            <div class="w-11 h-1.5 rounded-full bg-brandteal"></div>
+            <span class="text-xs font-bold tracking-[0.14em] text-brandteal">PROBLEM 02</span>
+            <h3 class="text-xl font-bold text-slatebrand leading-snug">Your Online Presence Goes Quiet</h3>
+            <p class="text-[15px] leading-relaxed text-bodymuted flex-1">
+              Customers check your website and social pages before reaching out. When work gets busy, updates stall and leads cool off.
+            </p>
+            <div class="border-t border-[#D9DFE6] pt-4 text-[13px] font-bold text-slatebrand leading-snug">
+              How we help: A fresh, search-friendly website plus steady content.
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bg-white border border-[#D9DFE6] rounded-2xl p-8 flex flex-col gap-4 shadow-sm">
+            <div class="w-11 h-1.5 rounded-full bg-brandblue"></div>
+            <span class="text-xs font-bold tracking-[0.14em] text-brandblue">PROBLEM 03</span>
+            <h3 class="text-xl font-bold text-slatebrand leading-snug">Staff Is Pricey, Agencies Are Slow</h3>
+            <p class="text-[15px] leading-relaxed text-bodymuted flex-1">
+              Hiring a full-time designer, web editor, and video editor adds up fast — while big agencies lock you into slow turnarounds.
+            </p>
+            <div class="border-t border-[#D9DFE6] pt-4 text-[13px] font-bold text-slatebrand leading-snug">
+              How we help: One senior creative partner you can tap when you need.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section id="services" class="bg-brandyellow">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20">
+        <div class="text-center max-w-3xl mx-auto mb-12 flex flex-col items-center gap-3">
+          <h2 class="text-3xl sm:text-4xl lg:text-[48px] font-bold leading-tight text-slatebrand">
+            What We Can Help You With
+          </h2>
+          <p class="text-base sm:text-lg text-slatebrand/85">
+            From sharp visuals to full digital management, here is how we bring your ideas to life.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Service 01 -->
+          <article class="bg-white rounded-2xl p-7 shadow-sm flex flex-col gap-4">
+            <span class="w-12 h-12 rounded-xl bg-brandyellow/20 text-slatebrand flex items-center justify-center font-bold text-lg">01</span>
+            <div>
+              <p class="text-xs font-bold tracking-[0.12em] text-bodymuted uppercase">Service 01</p>
+              <h3 class="text-2xl font-bold text-slatebrand mt-1">Brand &amp; Event Design</h3>
+              <p class="text-sm text-bodymuted mt-1">Cohesive identities, pitch decks, and event collaterals.</p>
+            </div>
+            <ul class="mt-2 space-y-2.5 text-sm text-slatebrand/90">
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Logo Systems &amp; Vector Assets</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Style Guides &amp; Brand Guidelines</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Visual Identity &amp; Event Collaterals</span></li>
+            </ul>
+          </article>
+
+          <!-- Service 02 -->
+          <article class="bg-white rounded-2xl p-7 shadow-sm flex flex-col gap-4">
+            <span class="w-12 h-12 rounded-xl bg-brandteal/15 text-brandteal flex items-center justify-center font-bold text-lg">02</span>
+            <div>
+              <p class="text-xs font-bold tracking-[0.12em] text-bodymuted uppercase">Service 02</p>
+              <h3 class="text-2xl font-bold text-slatebrand mt-1">Graphic Design</h3>
+              <p class="text-sm text-bodymuted mt-1">Presentation decks, digital ads, and marketing graphics.</p>
+            </div>
+            <ul class="mt-2 space-y-2.5 text-sm text-slatebrand/90">
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Presentation Decks &amp; Sales Sheets</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Digital Ads &amp; Promo Banners</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Key Visuals &amp; Marketing Assets</span></li>
+            </ul>
+          </article>
+
+          <!-- Service 03 -->
+          <article class="bg-white rounded-2xl p-7 shadow-sm flex flex-col gap-4">
+            <span class="w-12 h-12 rounded-xl bg-brandblue/15 text-brandblue flex items-center justify-center font-bold text-lg">03</span>
+            <div>
+              <p class="text-xs font-bold tracking-[0.12em] text-bodymuted uppercase">Service 03</p>
+              <h3 class="text-2xl font-bold text-slatebrand mt-1">Motion Design</h3>
+              <p class="text-sm text-bodymuted mt-1">Snappy animations and intro graphics that pop.</p>
+            </div>
+            <ul class="mt-2 space-y-2.5 text-sm text-slatebrand/90">
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Animated Logo Reveals</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Video Intro &amp; Outro Cards</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Kinetic Typography &amp; Promo Graphics</span></li>
+            </ul>
+          </article>
+
+          <!-- Service 04 -->
+          <article class="bg-white rounded-2xl p-7 shadow-sm flex flex-col gap-4">
+            <span class="w-12 h-12 rounded-xl bg-brandyellow/20 text-slatebrand flex items-center justify-center font-bold text-lg">04</span>
+            <div>
+              <p class="text-xs font-bold tracking-[0.12em] text-bodymuted uppercase">Service 04</p>
+              <h3 class="text-2xl font-bold text-slatebrand mt-1">Video Post-Production</h3>
+              <p class="text-sm text-bodymuted mt-1">Clean video edits, pacing, and color polish.</p>
+            </div>
+            <ul class="mt-2 space-y-2.5 text-sm text-slatebrand/90">
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Commercial Video Assembly &amp; Edits</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Professional Color Grading</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Studio Audio Clean-up &amp; Polish</span></li>
+            </ul>
+          </article>
+
+          <!-- Service 05 -->
+          <article class="bg-white rounded-2xl p-7 shadow-sm flex flex-col gap-4">
+            <span class="w-12 h-12 rounded-xl bg-brandteal/15 text-brandteal flex items-center justify-center font-bold text-lg">05</span>
+            <div>
+              <p class="text-xs font-bold tracking-[0.12em] text-bodymuted uppercase">Service 05</p>
+              <h3 class="text-2xl font-bold text-slatebrand mt-1">Web Design &amp; Management</h3>
+              <p class="text-sm text-bodymuted mt-1">Fast, search-friendly websites built to stay easy to manage.</p>
+            </div>
+            <ul class="mt-2 space-y-2.5 text-sm text-slatebrand/90">
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Responsive Design &amp; Search Setup (SEO)</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Ongoing Site Maintenance &amp; Fixes</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Backups, Security &amp; Easy Content Updates</span></li>
+            </ul>
+          </article>
+
+          <!-- Service 06 -->
+          <article class="bg-white rounded-2xl p-7 shadow-sm flex flex-col gap-4">
+            <span class="w-12 h-12 rounded-xl bg-brandblue/15 text-brandblue flex items-center justify-center font-bold text-lg">06</span>
+            <div>
+              <p class="text-xs font-bold tracking-[0.12em] text-bodymuted uppercase">Service 06</p>
+              <h3 class="text-2xl font-bold text-slatebrand mt-1">Social Media Management</h3>
+              <p class="text-sm text-bodymuted mt-1">Static posts, carousel graphics, and short-form reels.</p>
+            </div>
+            <ul class="mt-2 space-y-2.5 text-sm text-slatebrand/90">
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Content Calendar &amp; Strategy</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Carousels &amp; Short-Form Reels</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-brandteal font-bold">&#10003;</span><span>Feed Curation &amp; Visual Layouts</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW WE WORK ===================== -->
+    <section id="process" class="bg-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20">
+        <div class="text-center max-w-3xl mx-auto mb-12 flex flex-col items-center gap-3">
+          <span class="text-xs font-bold tracking-[0.16em] text-brandblue uppercase">Simple Process</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-slatebrand">
+            How We Work Together
+          </h2>
+          <p class="text-base sm:text-[17px] leading-relaxed text-bodymuted">
+            A clear, step-by-step workflow so projects stay on schedule with zero guesswork.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div class="bg-white border border-[#D9DFE6] rounded-2xl p-6 flex flex-col gap-3">
+            <span class="w-fit rounded-md bg-brandyellow text-slatebrand text-xs font-bold px-2.5 py-1">01</span>
+            <h3 class="text-lg font-bold text-slatebrand">Discovery</h3>
+            <p class="text-sm leading-relaxed text-bodymuted">We align on goals, brand assets, and a clear project scope.</p>
+          </div>
+          <div class="bg-white border border-[#D9DFE6] rounded-2xl p-6 flex flex-col gap-3">
+            <span class="w-fit rounded-md bg-brandteal text-white text-xs font-bold px-2.5 py-1">02</span>
+            <h3 class="text-lg font-bold text-slatebrand">Design</h3>
+            <p class="text-sm leading-relaxed text-bodymuted">Clean desktop and mobile layouts shared for your review.</p>
+          </div>
+          <div class="bg-white border border-[#D9DFE6] rounded-2xl p-6 flex flex-col gap-3">
+            <span class="w-fit rounded-md bg-brandblue text-white text-xs font-bold px-2.5 py-1">03</span>
+            <h3 class="text-lg font-bold text-slatebrand">Build</h3>
+            <p class="text-sm leading-relaxed text-bodymuted">Responsive setup crafted for speed and easy updates.</p>
+          </div>
+          <div class="bg-white border border-[#D9DFE6] rounded-2xl p-6 flex flex-col gap-3">
+            <span class="w-fit rounded-md bg-brandyellow text-slatebrand text-xs font-bold px-2.5 py-1">04</span>
+            <h3 class="text-lg font-bold text-slatebrand">Check &amp; Launch</h3>
+            <p class="text-sm leading-relaxed text-bodymuted">Search basics, security checks, testing, and smooth go-live.</p>
+          </div>
+          <div class="bg-white border border-[#D9DFE6] rounded-2xl p-6 flex flex-col gap-3 sm:col-span-2 lg:col-span-1">
+            <span class="w-fit rounded-md bg-brandteal text-white text-xs font-bold px-2.5 py-1">05</span>
+            <h3 class="text-lg font-bold text-slatebrand">Ongoing Care</h3>
+            <p class="text-sm leading-relaxed text-bodymuted">Optional updates, backups, and support as your brand grows.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SELECTED WORK ===================== -->
+    <section id="work" class="bg-slatebrand text-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20">
+        <div class="text-center max-w-3xl mx-auto mb-12 flex flex-col items-center gap-3">
+          <span class="text-xs font-bold tracking-[0.16em] text-brandyellow uppercase">Selected Work</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-offwhite">
+            Recent Projects &amp; Collaborations
+          </h2>
+          <p class="text-base sm:text-[17px] leading-relaxed text-[#C7D1DE]">
+            A snapshot of brands, corporate websites, and marketing collateral built to look sharp and stay easy to manage.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Brighton Machinery -->
+          <article class="rounded-2xl bg-slatecard border border-slateborder overflow-hidden flex flex-col">
+            <div class="h-44 bg-brandyellow/15 flex items-center justify-center px-6 text-center">
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-brandyellow text-xs font-bold tracking-[0.16em] uppercase">Corporate Flagship</span>
+                <span class="text-offwhite/90 font-bold text-lg">brightonmachinery.com</span>
+              </div>
+            </div>
+            <div class="p-7 flex flex-col gap-3 flex-1">
+              <span class="text-[11px] font-bold tracking-[0.14em] text-brandyellow uppercase">Corporate Website</span>
+              <h3 class="text-xl font-bold text-offwhite">Brighton Machinery Corporation</h3>
+              <p class="text-sm leading-relaxed text-[#C7D1DE] flex-1">
+                Clean corporate web presence structured for product discovery, credibility, and smooth inquiry handling.
+              </p>
+              <p class="text-xs font-medium text-brandyellow pt-2">Website · Structure · Search Setup</p>
+            </div>
+          </article>
+
+          <!-- Unilink Bank -->
+          <article class="rounded-2xl bg-slatecard border border-slateborder overflow-hidden flex flex-col">
+            <div class="h-44 bg-brandteal/15 flex items-center justify-center px-6 text-center">
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-brandteal text-xs font-bold tracking-[0.16em] uppercase">Rebrand &amp; Launch</span>
+                <span class="text-offwhite/90 font-bold text-lg">Unilink Bank, Inc.</span>
+              </div>
+            </div>
+            <div class="p-7 flex flex-col gap-3 flex-1">
+              <span class="text-[11px] font-bold tracking-[0.14em] text-brandteal uppercase">Rebrand &amp; Digital</span>
+              <h3 class="text-xl font-bold text-offwhite">Unilink Bank, Inc.</h3>
+              <p class="text-sm leading-relaxed text-[#C7D1DE] flex-1">
+                Full visual identity refresh, first-ever website launch, pitch decks, and ongoing creative management.
+              </p>
+              <p class="text-xs font-medium text-brandteal pt-2">Branding · Website · Collateral</p>
+            </div>
+          </article>
+
+          <!-- Novello -->
+          <article class="rounded-2xl bg-slatecard border border-slateborder overflow-hidden flex flex-col">
+            <div class="h-44 bg-brandblue/15 flex items-center justify-center px-6 text-center">
+              <div class="flex flex-col items-center gap-1">
+                <span class="text-brandblue text-xs font-bold tracking-[0.16em] uppercase">UK Client</span>
+                <span class="text-offwhite/90 font-bold text-lg">Novello Group</span>
+              </div>
+            </div>
+            <div class="p-7 flex flex-col gap-3 flex-1">
+              <span class="text-[11px] font-bold tracking-[0.14em] text-brandblue uppercase">Corporate Collateral</span>
+              <h3 class="text-xl font-bold text-offwhite">Novello Chartered Surveyors</h3>
+              <p class="text-sm leading-relaxed text-[#C7D1DE] flex-1">
+                Executive presentation decks and print-ready office visuals crafted for a sharp, consistent brand impression.
+              </p>
+              <p class="text-xs font-medium text-brandblue pt-2">Pitch Decks · Posters · Branding</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT & CREDENTIALS ===================== -->
+    <section id="about" class="bg-brandteal text-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20">
+        <span class="inline-flex items-center rounded-md bg-slatebrand text-offwhite text-xs font-semibold px-4 py-2 mb-6">
+          Meet the Founder
+        </span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <h2 class="text-3xl sm:text-4xl font-bold text-offwhite">Hey, my name is Kervs</h2>
+            <p class="text-base sm:text-lg leading-relaxed text-offwhite/90">
+              I run ChopyChop Studio. Over the last 20 years, I’ve worked on everything from movie visual effects to TV graphics and live events. Now, I use that experience to help brands look great online.
+            </p>
+
+            <!-- Highlight Box -->
+            <div class="rounded-2xl bg-offwhite text-slatebrand p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5 shadow-sm">
+              <span class="w-12 h-12 rounded-xl bg-brandblue text-white flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="text-xl font-bold text-slatebrand">100% Online &amp; Digital Studio</h3>
+                <p class="text-sm text-bodymuted mt-1">
+                  We work entirely online — making collaboration fast, smooth, and simple no matter where you are based.
+                </p>
+              </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              <div class="rounded-2xl bg-offwhite p-6 text-center shadow-sm">
+                <div class="text-4xl font-bold text-brandblue">20+</div>
+                <div class="text-sm font-medium text-bodymuted mt-1">Years Experience</div>
+              </div>
+              <div class="rounded-2xl bg-offwhite p-6 text-center shadow-sm">
+                <div class="text-4xl font-bold text-brandyellow">35</div>
+                <div class="text-sm font-medium text-bodymuted mt-1">Film VFX Credits</div>
+              </div>
+              <div class="rounded-2xl bg-offwhite p-6 text-center shadow-sm">
+                <div class="text-4xl font-bold text-brandteal">100%</div>
+                <div class="text-sm font-medium text-bodymuted mt-1">Digital Workflow</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Credentials Card -->
+          <div class="lg:col-span-5 rounded-3xl bg-[#1F2428] text-offwhite p-7 sm:p-8 shadow-xl flex flex-col gap-5">
+            <div class="flex items-center justify-between text-[11px] font-bold tracking-[0.14em] uppercase">
+              <span class="text-brandteal">Industry Background</span>
+              <span class="text-offwhite/60">Founder Credits</span>
+            </div>
+            <h3 class="text-2xl font-bold text-offwhite">Highlights &amp; Notable Experience</h3>
+
+            <div class="space-y-3.5">
+              <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                <h4 class="text-sm font-bold text-offwhite">Broadcast &amp; TV Graphics</h4>
+                <p class="text-xs leading-relaxed text-offwhite/65 mt-1">
+                  Created graphics and visual assets for major television broadcasts, including long-running flagship show Eat Bulaga.
+                </p>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-4">
+                <h4 class="text-sm font-bold text-offwhite">Live Events &amp; Stage Direction</h4>
+                <p class="text-xs leading-relaxed text-offwhite/65 mt-1">
+                  Served as creative consultant and stage/concert director for Solstice: A Fundraising Concert (Ateneo), directing live stage flow and camera operators.
+                </p>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-4 flex items-center justify-between gap-3">
+                <div>
+                  <h4 class="text-sm font-bold text-offwhite">Feature Animation</h4>
+                  <p class="text-xs leading-relaxed text-offwhite/65 mt-1">
+                    Visual graphics and motion work for award-winning feature animation films, including Urduja (Best Motion Picture — Animation, MMFF 2008).
+                  </p>
+                </div>
+                <span class="shrink-0 rounded-md bg-brandblue/20 text-[#7CCFF0] text-[11px] font-bold px-2.5 py-1">Winner</span>
+              </div>
+              <div class="rounded-xl bg-white/5 border border-white/10 p-4 flex items-center justify-between gap-3">
+                <div>
+                  <h4 class="text-sm font-bold text-offwhite">Corporate Web &amp; Digital Experience</h4>
+                  <p class="text-xs leading-relaxed text-offwhite/65 mt-1">
+                    Led corporate website design and launch for Brighton Machinery Corporation, plus rebranding and digital presence for Unilink Bank, Inc.
+                  </p>
+                </div>
+                <span class="shrink-0 rounded-md bg-brandteal/20 text-[#7EE2D4] text-[11px] font-bold px-2.5 py-1">Live</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS ===================== -->
+    <section class="bg-brandblue text-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12 flex flex-col items-center gap-3">
+          <h2 class="text-3xl sm:text-4xl lg:text-[44px] font-bold text-offwhite">What Collaborators Say</h2>
+          <p class="text-base text-offwhite/85">
+            A few thoughts from teams, producers, and business owners I’ve worked with.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+          <!-- Unilink Bank -->
+          <article class="rounded-2xl bg-offwhite text-slatebrand p-8 shadow-md flex flex-col gap-6">
+            <div class="flex items-center gap-1 text-brandyellow text-xl" aria-label="5 out of 5 stars">
+              &#9733;&#9733;&#9733;&#9733;&#9733;
+            </div>
+            <p class="text-[15px] leading-relaxed text-slatebrand flex-1">
+              “Super easy to work with. Kervin revamped our presentation decks and marketing sheets without needing hand-holding. Everything came back crisp, consistent, and ready to present.”
+            </p>
+            <div class="border-t border-[#D9DFE6] pt-5 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-brandteal text-white font-bold text-sm flex items-center justify-center shrink-0">UB</div>
+              <div>
+                <div class="font-bold text-sm text-slatebrand">Manuel Melencio</div>
+                <div class="text-xs text-bodymuted">Unilink Bank</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Media2Six -->
+          <article class="rounded-2xl bg-offwhite text-slatebrand p-8 shadow-md flex flex-col gap-6">
+            <div class="flex items-center gap-1 text-brandyellow text-xl" aria-label="5 out of 5 stars">
+              &#9733;&#9733;&#9733;&#9733;&#9733;
+            </div>
+            <p class="text-[15px] leading-relaxed text-slatebrand flex-1">
+              “Working with Kervin on video cuts and motion clips is seamless. He understands broadcast pacing and color grading, turning raw clips into something polished fast.”
+            </p>
+            <div class="border-t border-[#D9DFE6] pt-5 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-brandblue text-white font-bold text-sm flex items-center justify-center shrink-0">M2</div>
+              <div>
+                <div class="font-bold text-sm text-slatebrand">Bing Basit</div>
+                <div class="text-xs text-bodymuted">Media2Six</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ ===================== -->
+    <section id="faq" class="bg-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-12 flex flex-col items-center gap-3">
+          <span class="text-xs font-bold tracking-[0.16em] text-brandteal uppercase">Good to Know</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-slatebrand">Frequently Asked Questions</h2>
+        </div>
+
+        <div class="max-w-4xl mx-auto flex flex-col gap-4">
+          <details open class="group bg-white border border-[#D9DFE6] rounded-xl p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-base sm:text-lg text-slatebrand list-none">
+              <span>Do I have to sign a long-term contract?</span>
+              <span class="text-brandteal text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-[15px] leading-relaxed text-bodymuted">
+              No bloated lock-ins. We work cleanly per project or with a flexible, on-demand support setup tailored to what you actually need.
+            </p>
+          </details>
+
+          <details class="group bg-white border border-[#D9DFE6] rounded-xl p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-base sm:text-lg text-slatebrand list-none">
+              <span>How do revisions and turnaround times work?</span>
+              <span class="text-brandteal text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-[15px] leading-relaxed text-bodymuted">
+              Every project includes structured review rounds so your feedback is easy to track. Standard graphics move fast, while websites and videos follow clear agreed milestones.
+            </p>
+          </details>
+
+          <details class="group bg-white border border-[#D9DFE6] rounded-xl p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-base sm:text-lg text-slatebrand list-none">
+              <span>Will I be able to update my website later?</span>
+              <span class="text-brandteal text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-[15px] leading-relaxed text-bodymuted">
+              Yes. Sites are built to stay simple and easy to manage — and we also offer ongoing care if you prefer us to handle updates, backups, and security checks.
+            </p>
+          </details>
+
+          <details class="group bg-white border border-[#D9DFE6] rounded-xl p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-base sm:text-lg text-slatebrand list-none">
+              <span>Do you use AI for your designs?</span>
+              <span class="text-brandteal text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-[15px] leading-relaxed text-bodymuted">
+              All creative direction, branding, and concepts are human-led. Behind the scenes, modern tools help speed up repetitive workflow steps — never replacing original design craft.
+            </p>
+          </details>
+
+          <details class="group bg-white border border-[#D9DFE6] rounded-xl p-6">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer font-bold text-base sm:text-lg text-slatebrand list-none">
+              <span>What projects are outside ChopyChop’s focus?</span>
+              <span class="text-brandteal text-xl leading-none group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-[15px] leading-relaxed text-bodymuted">
+              We focus strictly on digital brand design, web design &amp; care, marketing collateral, and social media content. We don’t take on 3D animation, complex film VFX, or live event coverage.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA BANNER ===================== -->
+    <section class="bg-offwhite border-t border-[#D9DFE6]/70">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-14 text-center">
+        <h2 class="text-2xl sm:text-3xl lg:text-5xl font-bold text-slatebrand">
+          Take your brand to the next level
+        </h2>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT FORM ===================== -->
+    <section id="contact" class="bg-offwhite">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <!-- Left Direct Contact Panel -->
+          <div class="lg:col-span-5 rounded-3xl bg-slatebrand text-offwhite p-8 sm:p-10 flex flex-col justify-between gap-8">
+            <div class="space-y-4">
+              <span class="text-xs font-bold tracking-[0.16em] text-brandyellow uppercase">Let’s Talk</span>
+              <h3 class="text-2xl sm:text-3xl font-bold leading-snug">
+                Start with a quick, no-pressure chat.
+              </h3>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-[#C7D1DE]">
+                Share what you’re working on and we’ll reply with clear ideas and next steps — no pushy sales scripts.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <a href="https://m.me/chopychopstudio" target="_blank" rel="noopener noreferrer"
+                 class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-brandyellow text-slatebrand font-bold text-sm px-5 py-3.5 hover:brightness-105 transition">
+                Message on Facebook
+              </a>
+              <a href="tel:09760504567"
+                 class="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-offwhite/35 text-offwhite font-medium text-sm px-5 py-3.5 hover:bg-white/10 transition">
+                Call / Viber: 0976 050 4567
+              </a>
+              <a href="mailto:kervs83@gmail.com"
+                 class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-slatecard border border-slateborder text-offwhite font-medium text-sm px-5 py-3.5 hover:bg-slateborder/50 transition">
+                kervs83@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Form Column (Formspree-ready + safe mailto fallback) -->
+          <div class="lg:col-span-7 bg-white border border-[#D9DFE6] rounded-3xl p-7 sm:p-10 shadow-sm">
+            <h2 class="text-3xl sm:text-4xl font-bold text-slatebrand">Get In Touch</h2>
+            <p class="text-sm sm:text-base text-bodymuted mt-2 mb-7">
+              Tell me a little about what you need and I’ll get back to you with ideas.
+            </p>
+
+            <!-- Replace YOUR_FORMSPREE_ID below with your free Formspree form ID (formspree.io) -->
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" class="space-y-5">
+              <div>
+                <label for="name" class="block text-sm font-bold text-slatebrand mb-2">Your Name</label>
+                <input id="name" name="name" type="text" required placeholder="Juan dela Cruz"
+                       class="w-full rounded-lg border border-[#CBD5E1] bg-offwhite/50 px-4 py-3 text-sm text-slatebrand placeholder:text-bodymuted/70 focus:outline-none focus:ring-2 focus:ring-brandteal" />
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-bold text-slatebrand mb-2">Email Address</label>
+                <input id="email" name="email" type="email" required placeholder="name@company.com"
+                       class="w-full rounded-lg border border-[#CBD5E1] bg-offwhite/50 px-4 py-3 text-sm text-slatebrand placeholder:text-bodymuted/70 focus:outline-none focus:ring-2 focus:ring-brandteal" />
+              </div>
+
+              <div>
+                <label for="service" class="block text-sm font-bold text-slatebrand mb-2">What can I help you with?</label>
+                <select id="service" name="service"
+                        class="w-full rounded-lg border border-[#CBD5E1] bg-offwhite/50 px-4 py-3 text-sm text-slatebrand focus:outline-none focus:ring-2 focus:ring-brandteal">
+                  <option>Brand Design, Web, or Social Media</option>
+                  <option>Brand &amp; Event Design</option>
+                  <option>Web Design &amp; Management</option>
+                  <option>Social Media Management &amp; Reels</option>
+                  <option>Graphic Design / Presentation Decks</option>
+                  <option>Motion Design / Video Editing</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="details" class="block text-sm font-bold text-slatebrand mb-2">Project Details</label>
+                <textarea id="details" name="message" rows="5" required placeholder="Tell me a little about your project, goal, or timeline..."
+                          class="w-full rounded-lg border border-[#CBD5E1] bg-offwhite/50 px-4 py-3 text-sm text-slatebrand placeholder:text-bodymuted/70 focus:outline-none focus:ring-2 focus:ring-brandteal resize-y"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <button type="submit"
+                        class="inline-flex items-center justify-center rounded-lg bg-brandyellow text-slatebrand font-bold text-sm px-7 py-3.5 hover:brightness-105 transition">
+                  Send Message
+                </button>
+                <p id="form-status" class="text-sm text-bodymuted"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-offwhite border-t border-[#D9DFE6]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-20 py-12">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10 pb-8">
+        <!-- Logo -->
+        <a href="#top" class="shrink-0">
+          <img src="./assets/logo-footer.png" alt="ChopyChop Studio" class="w-40 sm:w-48 h-auto" />
+        </a>
+
+        <!-- Links -->
+        <div class="flex gap-14 sm:gap-20">
+          <div>
+            <h4 class="text-sm font-bold text-slatebrand mb-3">Navigation</h4>
+            <ul class="space-y-2 text-sm text-bodymuted">
+              <li><a href="#top" class="hover:text-slatebrand">Home</a></li>
+              <li><a href="#services" class="hover:text-slatebrand">Services</a></li>
+              <li><a href="#work" class="hover:text-slatebrand">Selected Work</a></li>
+              <li><a href="#about" class="hover:text-slatebrand">About Us</a></li>
+              <li><a href="#faq" class="hover:text-slatebrand">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-slatebrand mb-3">Socials</h4>
+            <ul class="space-y-2 text-sm text-bodymuted">
+              <li>
+                <a href="https://www.facebook.com/chopychopstudio" target="_blank" rel="noopener noreferrer" class="hover:text-slatebrand">
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/chopychopstudio" target="_blank" rel="noopener noreferrer" class="hover:text-slatebrand">
+                  Instagram
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Official BIR Registered 2026 Seal -->
+        <div class="w-full lg:w-auto max-w-[460px] rounded-2xl bg-white p-4 border border-[#D9DFE6] shadow-sm">
+          <img src="./assets/bir-2026.png" alt="Bureau of Internal Revenue Registered 2026 Seal and QR Code" class="w-full h-auto" />
+        </div>
+      </div>
+
+      <!-- Legal Row -->
+      <div class="border-t border-[#D9DFE6] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-bodymuted">
+        <p>&copy; 2026 ChopyChop Studio. All Rights Reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#contact" class="hover:text-slatebrand">Privacy Policy</a>
+          <a href="#contact" class="hover:text-slatebrand">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Vanilla JS: Mobile menu + Formspree-ready handler -->
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuToggle?.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    form?.addEventListener('submit', async (e) => {
+      const action = form.getAttribute('action') || '';
+      if (action.includes('YOUR_FORMSPREE_ID')) {
+        // Fallback to mailto until the user drops in their free Formspree ID
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const service = document.getElementById('service').value;
+        const message = document.getElementById('details').value.trim();
+        const subject = encodeURIComponent(`Project Inquiry — ${service} (${name})`);
+        const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${message}`);
+        status.textContent = 'Opening your email app to send your message...';
+        window.location.href = `mailto:kervs83@gmail.com?subject=${subject}&body=${body}`;
+        return;
+      }
+
+      e.preventDefault();
+      status.textContent = 'Sending...';
+      try {
+        const res = await fetch(action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.reset();
+          status.textContent = 'Thanks! Your message was sent — I’ll reply shortly.';
+        } else {
+          status.textContent = 'Something went wrong. Please message us on Facebook or email kervs83@gmail.com.';
+        }
+      } catch {
+        status.textContent = 'Could not send right now. Please message us on Facebook or call 0976 050 4567.';
+      }
+    });
+  </script>
+</body>
+</html>
