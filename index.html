@@ -837,7 +837,8 @@
         });
         if (res.ok) {
           form.reset();
-          status.textContent = 'Thanks! Your message was sent — I’ll reply shortly.';
+          status.textContent = 'Thanks! Redirecting...';
+          window.location.href = './thank-you.html';
         } else {
           status.textContent = 'Something went wrong. Please message us on Facebook or email projects@chopychop.com.';
         }
